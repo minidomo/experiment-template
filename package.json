@@ -18,7 +18,9 @@
 		"@types/node": "catalog:dev",
 		"lefthook": "catalog:dev",
 		"syncpack": "catalog:dev",
+		"turbo": "catalog:dev",
 		"typescript": "catalog:dev",
+		"vitest": "catalog:dev",
 		"yaml": "catalog:dev"
 	}
 }
