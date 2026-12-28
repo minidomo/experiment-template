@@ -16,6 +16,7 @@ check: lint typecheck test e2e deps fallow
 [group('check')]
 lint:
     biome check
+    node scripts/lint-svelte.ts
 
 [group('check')]
 lint-fix:

@@ -25,6 +25,15 @@ Apps live in `apps`, and each one has its own `AGENTS.md`. Read it before you ch
 
 Give a new app its own `AGENTS.md` with the rules of its framework, and register its name under `scope-enum` in `commitlint.config.ts`. Leave it out of `references` in `tsconfig.json`: `tsc -b` checks the packages, and Turborepo runs the `typecheck`, `test`, and `test:e2e` scripts of each app. An app therefore needs no `just` recipes of its own. If the app has browser tests, copy the `browser:install` script of `apps/tool-log`, and give its Playwright server an unused port.
 
+## Adding a Svelte lint rule
+
+`just lint` runs the custom rules after the built-in rules of Biome. Check first that Biome has no built-in rule. The place of a new rule depends on the code it reads:
+
+- For the script, export the rule from `scripts/biome-plugin.ts`. A Biome plugin sees the scripts and the expressions of a component, but not its elements or blocks.
+- For the markup, add the rule to `rules` in `scripts/lint-svelte.ts`. It gets every markup node from `parse` of `svelte/compiler`. These rules have no fixes, no ignore comments, and no editor support.
+
+Run a new or changed rule on a temporary component that breaks it. A GritQL query with a mistake can match nothing without an error, so a passing `just lint` does not show that the rule works. Do the same when you update Biome.
+
 ## Dependencies
 
 Declare the version in `pnpm-workspace.yaml`, then reference it from `package.json` and run `pnpm install`:

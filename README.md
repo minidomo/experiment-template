@@ -30,6 +30,7 @@ Run `just` to list the other recipes.
 | [Vitest](https://vitest.dev)                                                 | Runs the unit tests, and the component tests in Chromium   | `apps/tool-log/vitest.config.ts`      |
 | [Playwright](https://playwright.dev)                                         | Runs the end-to-end tests of the app                       | `apps/tool-log/playwright.config.ts`  |
 | [Biome](https://biomejs.dev)                                                 | Formats and lints, including `.svelte` files               | `biome.json`                          |
+| [Svelte compiler](https://svelte.dev/docs/svelte/svelte-compiler)            | Parses the markup for the custom lint rules                | `scripts/lint-svelte.ts`              |
 | [Syncpack](https://syncpack.dev)                                             | Checks that dependencies use a catalog                     | `.syncpackrc.ts`                      |
 | [fallow](https://fallow.tools)                                               | Finds dead code, duplication, and complexity               | `.fallowrc.json`                      |
 | [Lefthook](https://lefthook.dev)                                             | Runs the Git hooks                                         | `lefthook.yaml`                       |

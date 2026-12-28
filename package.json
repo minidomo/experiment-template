@@ -18,6 +18,7 @@
 	],
 	"devDependencies": {
 		"@biomejs/biome": "catalog:dev",
+		"@biomejs/runtime": "catalog:dev",
 		"@changesets/cli": "catalog:dev",
 		"@commitlint/cli": "catalog:dev",
 		"@commitlint/config-conventional": "catalog:dev",
@@ -29,6 +30,7 @@
 		"lefthook": "catalog:dev",
 		"modern-web-guidance": "catalog:dev",
 		"skills": "catalog:dev",
+		"svelte": "catalog:dev",
 		"syncpack": "catalog:dev",
 		"turbo": "catalog:dev",
 		"typescript": "catalog:dev",
