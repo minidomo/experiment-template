@@ -44,7 +44,7 @@
 			</SegmentedControl>
 		</Field>
 	</div>
-	<p class="error" role="alert">{failure}</p>
+	<p role="alert">{failure}</p>
 </article>
 
 <style>

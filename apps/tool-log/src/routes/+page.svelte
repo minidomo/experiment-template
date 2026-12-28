@@ -77,7 +77,7 @@
 			</ul>
 
 			{#snippet failed(_error, reset)}
-				<p class="error" role="alert">The tools did not load.</p>
+				<p role="alert">The tools did not load.</p>
 				<Button onclick={() => retry(reset)}>Try again</Button>
 			{/snippet}
 		</svelte:boundary>

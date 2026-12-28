@@ -155,7 +155,7 @@ p {
 	outline-offset: 2px;
 }
 
-.error,
+[role="alert"],
 [data-slot="field-error"] {
 	color: var(--error);
 }
