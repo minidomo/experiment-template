@@ -1,0 +1,15 @@
+{
+	"$schema": "./node_modules/fallow/schema.json",
+	"supportEntry": ["scripts/*.ts"],
+	"rules": {
+		"duplicate-export": "error",
+		"high-cognitive-complexity": "error",
+		"high-crap-score": "error",
+		"high-cyclomatic-complexity": "error",
+		"misconfigured-dependency-override": "error",
+		"unresolved-catalog-reference": "error",
+		"unresolved-import": "error",
+		"unused-class-member": "error",
+		"unused-enum-member": "error"
+	}
+}

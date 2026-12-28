@@ -5,3 +5,8 @@ coverage
 .turbo
 *.tsbuildinfo
 *.log
+
+# skills:start
+/.agents/skills/fallow
+/.agents/skills/fallow-setup
+# skills:end
