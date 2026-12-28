@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { fixScript } from '../run.ts';
+import { fixScript, scriptProblems } from '../run.ts';
 
 function component(...lines: string[]): string {
   return ['<script lang="ts">', '\tconst { a } = $props();', ...lines, '</script>', '', '<p>{x}</p>', ''].join('\n');
@@ -14,6 +14,12 @@ test.for([
   ['$state without a value', '\tlet x = $state<string>();', '\t$effect(() => { x = a; });'],
 ] as const)('preferWritableDerived rewrites %s', ([, declaration, effect]) => {
   expect(fixScript(component(declaration, effect))).toBe(component('\tlet x = $derived(a);'));
+});
+
+test('preferWritableDerived reports the variable', () => {
+  expect(scriptProblems(component(state, '\t$effect(() => { x = a; });'))).toEqual([
+    '3:6 Prefer using writable $derived instead of $state and $effect',
+  ]);
 });
 
 test('preferWritableDerived checks .svelte.ts modules', () => {
