@@ -28,7 +28,7 @@ Declare the version in `pnpm-workspace.yaml`, then reference it from `package.js
 
 ## Conventions
 
-- Work on a branch and open a pull request. Pull requests are squashed, and GitHub deletes the branch after the merge.
+- Work on a branch and open a pull request, because GitHub rejects direct pushes to `main`. Pull requests are squashed, and GitHub deletes the branch after the merge.
 - When fallow reports complexity, restructure the function and keep the threshold.
 - For a change users of a package will notice, write `.changeset/<name>.md` by hand, because `just changeset` is interactive:
 
