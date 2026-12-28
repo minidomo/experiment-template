@@ -1,0 +1,30 @@
+packages:
+  - packages/*
+
+# pnpm add only accepts catalog versions
+catalogMode: strict
+
+# pnpm install and pnpm add merge duplicate versions when one satisfies every range
+autoDedupe: true
+
+# The default catalog holds no packages, only the setting that makes pnpm install
+# remove unused entries from every catalog below
+catalog:
+  unused: prune
+  entries: {}
+
+catalogs:
+  # Dependencies only used for development
+  dev:
+    "@biomejs/biome": ^2.6.12
+    "@commitlint/cli": ^21.3.0
+    "@commitlint/config-conventional": ^21.3.0
+    "@types/node": ^26.6.12
+    lefthook: ^2.3.3
+    syncpack: ^15.6.0
+    typescript: ^7.1.2
+    yaml: ^2.8.0
+
+allowBuilds:
+  # "prepare" installs the git hooks
+  lefthook: false
