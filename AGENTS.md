@@ -32,8 +32,12 @@ TypeScript 6 is not installed. Do not add it, or an alias for it, to make a tool
 
 ## Web pages
 
-`pnpm install` links the skills for web work, and `.mcp.json` starts the `chrome-devtools` server.
+`pnpm install` installs the skills for web work, and `.mcp.json` configures the `chrome-devtools`, `svelte`, and `valibot` servers.
 
+- Build components from UI SDK, and read the `ui-sdk` skill first.
+- Before you write a `.svelte` file, read the `svelte-core-bestpractices` skill. When you finish one, run `pnpm exec svelte-mcp svelte-autofixer <file> --async --svelte-version <version>` with the version of `svelte` in `pnpm-lock.yaml`. The `svelte-code-writer` skill describes the other commands. Run them as `pnpm exec svelte-mcp` instead of `npx @sveltejs/mcp`.
+- To look up Svelte or SvelteKit, use the `svelte` server.
+- Before you write a schema, read the `valibot` skill. To look up its API, use the `valibot` server.
 - Before you write HTML, CSS, or client-side JavaScript, read the `modern-web-guidance` skill. Run its commands as `pnpm exec modern-web-guidance` instead of `npx -y modern-web-guidance@latest`, so that you use the installed version.
 - After you change a page, open it with the `chrome-devtools` server and check the console, the keyboard order, and a narrow viewport. The server needs Chrome and starts it with a temporary profile. The `chrome-devtools` and `a11y-debugging` skills describe its tools.
 
@@ -43,6 +47,8 @@ Declare the version in `pnpm-workspace.yaml`, then reference it from `package.js
 
 - `catalog:runtime` when any package or app needs it at runtime
 - `catalog:dev` when it is only used for development. This includes the tools that build an app, such as `svelte` and `vite`.
+
+`pnpm install` links the agent skills that the dependencies contain. To add a skill from GitHub, add it to `skills` in `package.json`, then run the `skills sync` command of the `prepare` script without `--no-remote`.
 
 ## Conventions
 

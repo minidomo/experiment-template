@@ -1,8 +1,9 @@
 # @minidomo/tool-log
 
-A SvelteKit app that keeps a log of tools under trial, with a verdict on each one. It tests three things:
+A SvelteKit app that keeps a log of tools under trial, with a verdict on each one. It tests four things:
 
 - [Remote functions](https://svelte.dev/docs/kit/remote-functions) for reading and changing data. `src/routes/tools.remote.ts` has a `query`, a `form`, and a `command`.
+- [UI SDK](https://ui-sdk.dev) components for the form and the verdict, styled with plain CSS in `src/app.css`.
 - Biome as the only formatter and linter for complete `.svelte` files.
 - TypeScript 7.1 as the only TypeScript version, with a content mapper for `.svelte` files.
 
@@ -28,15 +29,24 @@ The build prints `adapter_missing`, because the app is never deployed. `preview`
 
 ## Findings
 
-These results are from SvelteKit 3.7.0, Svelte 5.63.0, svelte-check 4.8.2, Biome 2.6.12, and TypeScript 7.1.2.
+These results are from SvelteKit 3.7.0, Svelte 5.63.0, UI SDK 0.1.0-beta.26, svelte-check 4.8.2, Biome 2.6.12, and TypeScript 7.1.2.
 
 ### Remote functions
 
 - A verdict change takes one request. The command refreshes `getTools` on the server, and the response contains the new list.
-- The form works without JavaScript, including the error for a duplicate name. The verdict buttons use a command, so they need JavaScript.
+- `withOverride` shows a new verdict before the server answers and returns to the server's verdict when the command fails, so the card keeps no copy of the verdict. An earlier version cleared its own copy after the command. It showed the old verdict for a moment, because the command resolves before the new list reaches the page.
+- The form works without JavaScript, including the error for a duplicate name. The verdict control uses a command, so it needs JavaScript.
 - When a `<svelte:boundary>` has a `pending` snippet, the server renders that snippet instead of the data. The page passes `pending` only in the browser, so the tools are in the server-rendered HTML.
 - A failed query keeps its error. The retry button calls `getTools().refresh()` before it resets the boundary, because a reset alone shows the error again without a new request.
-- Svelte does not server-render the value of a `<textarea>` when the value comes from a spread, as in `{...note.as('text')}`. The page also sets `value`, so that the text survives a rejected submission without JavaScript.
+
+### UI SDK
+
+- `Input` and `Textarea` accept the attributes from `.as('text')`. `Textarea` also server-renders the value, so the text survives a rejected submission without JavaScript. Svelte does not server-render the value of a native `<textarea>` when it comes from a spread.
+- `Field` moves the focus to a field that fails a browser check, such as `required`. It does not move the focus for an issue from the remote form, so the page does that itself.
+- With `focusableWhenDisabled`, the submit button keeps the focus while the form is pending, and pressing Enter again does not submit twice.
+- The documentation shows `invalid={error ? true : undefined}` on `Field`. With `exactOptionalPropertyTypes`, that is a type error, so the page spreads `invalid` only when there is an issue.
+- `SegmentedControlIndicator` has no position until the page hydrates. Until then, `src/app.css` fills the selected item instead.
+- The server-rendered `aria-describedby` of each control names a description that does not exist. The reference is gone after the page hydrates.
 
 ### Biome
 

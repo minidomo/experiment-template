@@ -70,12 +70,43 @@
       "sourceType": "node_modules",
       "version": "1.0.5"
     },
+    "svelte-code-writer": {
+      "commit": "0b1b4fca5d3000b15ca0c05ae6528b419f3f108b",
+      "computedHash": "8eccb2e23091d482aeaca1c95db6c5aa34d055ac2d0c9797efbbecbe5a8e4fd0",
+      "skillPath": "tools/skills/svelte-code-writer/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github",
+      "via": "."
+    },
+    "svelte-core-bestpractices": {
+      "commit": "0b1b4fca5d3000b15ca0c05ae6528b419f3f108b",
+      "computedHash": "32070b91f54f92dba3f6e1739d82bf944c14e7a4a75cfe609a59bf1117c34338",
+      "skillPath": "tools/skills/svelte-core-bestpractices/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github",
+      "via": "."
+    },
     "troubleshooting": {
       "computedHash": "51aa7e74d189b7d428760156cec73822f2c31497225a67a6e3db1c8a8717f89d",
       "skillPath": "skills/troubleshooting/SKILL.md",
       "source": "chrome-devtools-mcp",
       "sourceType": "node_modules",
       "version": "1.17.0"
+    },
+    "ui-sdk": {
+      "computedHash": "68067a014d29174e27b80de46e3525dae8c5c9930a33d70b1a6aa9b6ddd50abd",
+      "skillPath": "skills/ui-sdk/SKILL.md",
+      "source": "@ui-sdk/core",
+      "sourceType": "node_modules",
+      "version": "0.1.0-beta.26"
+    },
+    "valibot": {
+      "commit": "ea150d8fc3a856801256308b3a83ed79cb3ff3a4",
+      "computedHash": "5792dc3f1fe0d09b69be700a75b3ea643ce7ed97fba659082f5da2f7f024ea12",
+      "skillPath": "skills/valibot/SKILL.md",
+      "source": "open-circle/agent-skills",
+      "sourceType": "github",
+      "via": "."
     }
   },
   "version": 2

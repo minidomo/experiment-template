@@ -1,5 +1,9 @@
 <script lang="ts">
 	import '../app.css';
+	import { Button } from '@ui-sdk/svelte/button';
+	import { Field, FieldError, FieldLabel } from '@ui-sdk/svelte/field';
+	import { Input } from '@ui-sdk/svelte/input';
+	import { Textarea } from '@ui-sdk/svelte/textarea';
 	import { maxNameLength, maxNoteLength, newToolSchema } from '#lib/tool.ts';
 	import { browser } from '$app/env';
 	import ToolCard from './ToolCard.svelte';
@@ -11,7 +15,6 @@
 		addTool.element?.querySelector<HTMLElement>(selector)?.focus();
 	}
 
-	// Disabling the submit button drops the focus, so each submission ends on the field to fill in next
 	$effect(() => {
 		if (addTool.fields.allIssues()) focusField('[aria-invalid="true"]');
 	});
@@ -40,39 +43,25 @@
 	<section>
 		<h2 id="add-heading">Add a tool</h2>
 		<form {...addTool.preflight(newToolSchema)} aria-labelledby="add-heading">
-			<div class="field">
-				<label for="name">Name (required)</label>
-				<input
-					{...name.as('text')}
-					id="name"
-					required
-					maxlength={maxNameLength}
-					autocomplete="off"
-					aria-describedby="name-issues"
-				>
-				<div id="name-issues" class="error" aria-live="polite">
-					{#each name.issues() as issue (issue.message)}
-						<p>{issue.message}</p>
-					{/each}
-				</div>
-			</div>
-			<div class="field">
-				<label for="note">Note</label>
-				<!-- Svelte does not server-render a textarea value that comes from a spread, so without JavaScript the text would be lost -->
-				<textarea
-					{...note.as('text')}
-					value={note.value()}
-					id="note"
-					maxlength={maxNoteLength}
-					aria-describedby="note-issues"
-				></textarea>
-				<div id="note-issues" class="error" aria-live="polite">
-					{#each note.issues() as issue (issue.message)}
-						<p>{issue.message}</p>
-					{/each}
-				</div>
-			</div>
-			<button type="submit" disabled={addTool.pending > 0}>Add tool</button>
+			<Field {...name.issues() && { invalid: true }}>
+				<FieldLabel>Name (required)</FieldLabel>
+				<Input {...name.as('text')} required maxlength={maxNameLength} autocomplete="off" />
+				<FieldError>
+					{#snippet children(state)}
+						{name.issues()?.[0]?.message ?? state.message}
+					{/snippet}
+				</FieldError>
+			</Field>
+			<Field {...note.issues() && { invalid: true }}>
+				<FieldLabel>Note</FieldLabel>
+				<Textarea {...note.as('text')} maxlength={maxNoteLength} />
+				<FieldError>
+					{#snippet children(state)}
+						{note.issues()?.[0]?.message ?? state.message}
+					{/snippet}
+				</FieldError>
+			</Field>
+			<Button type="submit" disabled={addTool.pending > 0} focusableWhenDisabled>Add tool</Button>
 			<p role="status">{addTool.result ? `Added ${addTool.result.added}.` : ''}</p>
 		</form>
 	</section>
@@ -89,7 +78,7 @@
 
 			{#snippet failed(_error, reset)}
 				<p class="error" role="alert">The tools did not load.</p>
-				<button type="button" onclick={() => retry(reset)}>Try again</button>
+				<Button onclick={() => retry(reset)}>Try again</Button>
 			{/snippet}
 		</svelte:boundary>
 	</section>
@@ -117,39 +106,6 @@
 		display: grid;
 		gap: 1.25rem;
 		max-inline-size: 32rem;
-	}
-
-	.field {
-		display: grid;
-		gap: 0.25rem;
-	}
-
-	input,
-	textarea {
-		inline-size: 100%;
-	}
-
-	textarea {
-		field-sizing: content;
-		min-block-size: 4lh;
-	}
-
-	input[aria-invalid="true"],
-	textarea[aria-invalid="true"] {
-		border: 2px solid var(--error);
-	}
-
-	button[type="submit"] {
-		justify-self: start;
-		font-weight: 600;
-		color: var(--on-accent);
-		background: var(--accent);
-		border-color: var(--accent);
-	}
-
-	button[type="submit"]:disabled {
-		cursor: progress;
-		opacity: 0.6;
 	}
 
 	ul {

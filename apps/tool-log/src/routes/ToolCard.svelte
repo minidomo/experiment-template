@@ -1,20 +1,30 @@
 <script lang="ts">
 	import { isHttpError } from '@sveltejs/kit';
+	import { Field, FieldLabel } from '@ui-sdk/svelte/field';
+	import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/svelte/segmented-control';
 	import { type Tool, type Verdict, verdicts } from '#lib/tool.ts';
-	import { setVerdict } from './tools.remote.ts';
+	import { getTools, setVerdict } from './tools.remote.ts';
 
 	const { tool }: { tool: Tool } = $props();
 
 	let failure = $state('');
+	let lastSave = Promise.resolve();
 
-	async function choose(verdict: Verdict) {
-		failure = '';
-		try {
-			await setVerdict({ id: tool.id, verdict });
-		} catch (cause) {
-			const reason = isHttpError(cause) ? cause.body.message : 'Check your connection, then try again.';
-			failure = `The verdict did not change. ${reason}`;
-		}
+	function choose(verdict: Verdict) {
+		const { id } = tool;
+		const optimistic = getTools().withOverride((tools) =>
+			tools.map((other) => (other.id === id ? { ...other, verdict } : other)),
+		);
+		// Requests that overlap can reach the server out of order, so each one waits for the previous one
+		lastSave = lastSave.then(async () => {
+			failure = '';
+			try {
+				await setVerdict({ id, verdict }).updates(optimistic);
+			} catch (cause) {
+				const reason = isHttpError(cause) ? cause.body.message : 'Check your connection, then try again.';
+				failure = `The verdict did not change. ${reason}`;
+			}
+		});
 	}
 </script>
 
@@ -23,12 +33,17 @@
 	{#if tool.note}
 		<p class="note">{tool.note}</p>
 	{/if}
-	<fieldset>
-		<legend>Verdict on {tool.name}</legend>
-		{#each verdicts as verdict (verdict)}
-			<button type="button" aria-pressed={tool.verdict === verdict} onclick={() => choose(verdict)}>{verdict}</button>
-		{/each}
-	</fieldset>
+	<div class="verdict">
+		<Field>
+			<FieldLabel>Verdict on {tool.name}</FieldLabel>
+			<SegmentedControl bind:value={() => tool.verdict, choose}>
+				<SegmentedControlIndicator />
+				{#each verdicts as option (option)}
+					<SegmentedControlItem value={option}>{option}</SegmentedControlItem>
+				{/each}
+			</SegmentedControl>
+		</Field>
+	</div>
 	<p class="error" role="alert">{failure}</p>
 </article>
 
@@ -46,46 +61,21 @@
 	}
 
 	h3,
-	.note {
+	.note,
+	.verdict {
 		overflow-wrap: anywhere;
 	}
 
 	.note,
-	legend {
+	.verdict :global([data-slot="field-label"]) {
 		color: var(--text-muted);
 	}
 
-	fieldset {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		min-inline-size: 0;
-		margin: 0;
+	.verdict {
 		margin-block-start: auto;
-		padding: 0;
-		border: 0;
 	}
 
-	legend {
-		padding: 0;
+	.verdict :global([data-slot="field-label"]) {
 		font-size: 0.875rem;
-	}
-
-	button::first-letter {
-		text-transform: uppercase;
-	}
-
-	button[aria-pressed="true"] {
-		font-weight: 600;
-		color: var(--on-accent);
-		background: var(--accent);
-		border-color: var(--accent);
-	}
-
-	@media (forced-colors: active) {
-		button[aria-pressed="true"] {
-			color: HighlightText;
-			background: Highlight;
-		}
 	}
 </style>

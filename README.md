@@ -2,7 +2,7 @@
 
 A pnpm workspace for trying out tools, npm packages, and architectures. You can also start a new repository from it. The packages are private, and nothing is published to npm.
 
-`packages/example` is a placeholder with one function and one test, so that every script has something to run on. [`apps/tool-log`](apps/tool-log/README.md) is a SvelteKit app that tests remote functions and `.svelte` files with Biome and TypeScript 7.1.
+`packages/example` is a placeholder with one function and one test, so that every script has something to run on. [`apps/tool-log`](apps/tool-log/README.md) is a SvelteKit app that tests remote functions, UI SDK components, and `.svelte` files with Biome and TypeScript 7.1.
 
 ## Run the checks
 
@@ -13,7 +13,7 @@ pnpm install
 just check
 ```
 
-`pnpm install` also installs the Git hooks and links the agent skills. The hooks check staged files and the commit message on each commit, and run `just check` on each push.
+`pnpm install` also installs the Git hooks and the agent skills. The Svelte and Valibot skills come from GitHub, at the commits in `skills-lock.json`. If you are offline, the installation continues without them. The hooks check staged files and the commit message on each commit, and run `just check` on each push.
 
 Run `just` to list the other recipes.
 
@@ -26,6 +26,7 @@ Run `just` to list the other recipes.
 | [TypeScript](https://www.typescriptlang.org)                                 | Checks types and builds packages                           | `tsconfig.json`, `tsconfig.base.json` |
 | [SvelteKit](https://svelte.dev/docs/kit)                                     | Builds and serves the app                                  | `apps/tool-log/vite.config.ts`        |
 | [svelte-check](https://svelte.dev/docs/cli/sv-check)                         | Checks types in `.svelte` files with TypeScript 7.1        | `apps/tool-log/tsconfig.json`         |
+| [UI SDK](https://ui-sdk.dev)                                                 | Provides the unstyled, accessible components of the app    | `apps/tool-log/src/app.css`           |
 | [Vitest](https://vitest.dev)                                                 | Runs the tests                                             | None                                  |
 | [Biome](https://biomejs.dev)                                                 | Formats and lints, including `.svelte` files               | `biome.json`                          |
 | [Syncpack](https://syncpack.dev)                                             | Checks that dependencies use a catalog                     | `.syncpackrc.ts`                      |
@@ -35,6 +36,9 @@ Run `just` to list the other recipes.
 | [Changesets](https://github.com/changesets/changesets)                       | Versions the packages and writes changelogs                | `.changeset/config.json`              |
 | [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) | Gives coding agents current HTML and CSS practices         | None                                  |
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Lets coding agents inspect a page in Chrome                | `.mcp.json`                           |
+| [Svelte MCP](https://svelte.dev/docs/ai/overview)                            | Gives coding agents the Svelte docs and a code checker     | `.mcp.json`                           |
+| [Valibot MCP](https://valibot.dev/guides/coding-agents/)                     | Lets coding agents search the Valibot docs                 | `.mcp.json`                           |
+| [skills](https://github.com/vercel-labs/skills)                              | Installs the agent skills of the tools above               | `package.json`, `skills-lock.json`    |
 
 ## Add an experiment
 

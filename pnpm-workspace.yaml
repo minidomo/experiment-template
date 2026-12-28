@@ -22,6 +22,7 @@ catalogs:
     "@commitlint/cli": ^21.3.0
     "@commitlint/config-conventional": ^21.3.0
     "@sveltejs/kit": ^3.7.0
+    "@sveltejs/mcp": ^0.1.31
     "@sveltejs/ts-content-mapper": ^0.2.2
     "@sveltejs/vite-plugin-svelte": ^7.4.0
     "@types/node": ^26.6.12
@@ -41,6 +42,8 @@ catalogs:
 
   # Dependencies that any package needs at runtime
   runtime:
+    "@ui-sdk/core": ^0.1.0-beta.26
+    "@ui-sdk/svelte": ^0.1.0-beta.26
     valibot: ^1.6.0
 
 allowBuilds:
