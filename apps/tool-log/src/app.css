@@ -12,6 +12,7 @@
 	--error: light-dark(#b3261e, #ffb4ab);
 
 	color-scheme: light dark;
+	scrollbar-gutter: stable;
 	font-family: system-ui, sans-serif;
 	line-height: 1.5;
 	color: var(--text);
@@ -98,7 +99,6 @@ p {
 }
 
 [data-slot="segmented-control-item"][data-checked] {
-	font-weight: 600;
 	color: var(--on-accent);
 	border-color: var(--accent);
 }
