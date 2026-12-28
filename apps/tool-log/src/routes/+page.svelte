@@ -104,8 +104,17 @@
 
 	form {
 		display: grid;
-		gap: 1.25rem;
+		gap: 0.25rem;
 		max-inline-size: 32rem;
+	}
+
+	/* The last row keeps space for the error, so the form does not move when one appears */
+	form :global([data-slot="field"]) {
+		grid-template-rows: auto auto minmax(1lh, auto);
+	}
+
+	[role="status"] {
+		min-block-size: 1lh;
 	}
 
 	ul {
