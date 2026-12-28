@@ -2,32 +2,18 @@
 // The rules for the scripts are in script.ts.
 // Checks the files given as arguments, or by default every component in the apps and packages.
 import { globSync, readFileSync } from 'node:fs';
-import { type AST, parse } from 'svelte/compiler';
+import { parse } from 'svelte/compiler';
 import { noDupeElseIfBlocks } from './markup/no-dupe-else-if-blocks.ts';
+import { noUnusedClassName } from './markup/no-unused-class-name.ts';
 import type { Rule } from './markup/rule.ts';
+import { walk } from './markup/walk.ts';
 
-const rules: Record<string, Rule> = { noDupeElseIfBlocks };
-
-interface Visit {
-  node: AST.SvelteNode;
-  parents: AST.SvelteNode[];
-}
-
-/** Yields every node of the markup, including the nodes of the expressions in it. */
-function* walk(value: unknown, parents: AST.SvelteNode[] = []): Generator<Visit> {
-  if (!(value instanceof Object)) return;
-  if (!('type' in value)) {
-    for (const child of Object.values(value)) yield* walk(child, parents);
-    return;
-  }
-  const node = value as AST.SvelteNode;
-  yield { node, parents };
-  yield* walk(Object.values(node), [node, ...parents]);
-}
+const rules: Record<string, Rule> = { noDupeElseIfBlocks, noUnusedClassName };
 
 /** Returns one line of text for each problem in a component. */
 export function lint(path: string, source: string): string[] {
-  const visits = [...walk(parse(source, { modern: true }).fragment)];
+  const root = parse(source, { modern: true });
+  const visits = [...walk(root.fragment, [root])];
   return Object.entries(rules).flatMap(([name, rule]) =>
     visits
       .flatMap(({ node, parents }) => rule(node, source, parents))
