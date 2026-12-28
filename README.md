@@ -44,8 +44,9 @@ Copy `packages/example` to a new folder in `packages`, then follow [Adding a pac
 4. If you use a different npm scope, replace `@minidomo` in `.syncpackrc.ts`, `.changeset/config.json`, `AGENTS.md`, and `packages/example/package.json`.
 5. Run `pnpm install`, then `just check`.
 
-GitHub does not copy the repository settings. To allow only squash merges and delete branches after a merge, run this command in the new repository:
+GitHub does not copy the repository settings. Run these commands from the root of the new repository. The first one allows only squash merges and deletes branches after a merge. The second one protects `main`, so that changes need a pull request:
 
 ```sh
 gh repo edit --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false --delete-branch-on-merge
+gh api --method POST "repos/{owner}/{repo}/rulesets" --input .github/rulesets/main.json
 ```
