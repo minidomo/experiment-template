@@ -103,6 +103,69 @@ test('saves the last of several quick choices when the first request is slow', a
   await expect(verdict('drop')).toBeChecked();
 });
 
+test.describe('keeps the layout in place', () => {
+  // In one column, every new tool makes the page taller
+  test.use({ viewport: { width: 600, height: 720 } });
+
+  test('when the user chooses a verdict', async ({ page }) => {
+    await openLog(page);
+    const { root, verdict } = findCard(page, await addTool(page));
+    // Relative to the group, because a click can scroll the page
+    const measure = () =>
+      root.getByRole('radiogroup').evaluate((group) => {
+        const { x, y } = group.getBoundingClientRect();
+        return Array.from(group.querySelectorAll('[role="radio"]'), (radio) => {
+          const box = radio.getBoundingClientRect();
+          return [box.x - x, box.y - y, box.width, box.height].map(Math.round);
+        });
+      });
+    const before = await measure();
+
+    for (const option of ['keep', 'drop', 'trying'] as const) {
+      await verdict(option).click();
+      await expect(verdict(option)).toBeChecked();
+      expect(await measure()).toEqual(before);
+    }
+  });
+
+  test('when a field shows an error', async ({ page }) => {
+    await openLog(page);
+    const button = page.getByRole('button', { name: 'Add tool' });
+    const before = await button.boundingBox();
+
+    await submitTool(page, ' ');
+
+    await expect(nameField(page)).toHaveAccessibleDescription('Enter the name of the tool.');
+    expect(await button.boundingBox()).toEqual(before);
+  });
+
+  test('when the form confirms a new tool', async ({ page }) => {
+    await openLog(page);
+    const heading = page.getByRole('heading', { name: 'Tools', exact: true });
+    const before = await heading.boundingBox();
+
+    await addTool(page);
+
+    expect(await heading.boundingBox()).toEqual(before);
+  });
+
+  test('when a new tool makes the page scroll', async ({ page }) => {
+    await openLog(page);
+    const main = page.getByRole('main');
+    const measure = () => main.evaluate((element) => element.getBoundingClientRect().width);
+    const height = await main.evaluate((element) => Math.ceil(element.getBoundingClientRect().bottom));
+    await page.setViewportSize({ width: 600, height });
+    const scrollbarWidth = () => page.evaluate(() => innerWidth - document.documentElement.clientWidth);
+    expect(await scrollbarWidth()).toBe(0);
+    const before = await measure();
+
+    await addTool(page);
+
+    await expect.poll(scrollbarWidth).toBeGreaterThan(0);
+    expect(await measure()).toBe(before);
+  });
+});
+
 test.describe('when the connection fails', () => {
   test.use({ expectedError: /net::ERR_FAILED/ });
 
