@@ -20,7 +20,9 @@ catalogs:
     "@commitlint/cli": ^21.3.0
     "@commitlint/config-conventional": ^21.3.0
     "@types/node": ^26.6.12
+    fallow: ^4.0.1
     lefthook: ^2.3.3
+    skills: ^1.12.2
     syncpack: ^15.6.0
     turbo: ^2.11.17
     typescript: ^7.1.2
@@ -30,3 +32,7 @@ catalogs:
 allowBuilds:
   # "prepare" installs the git hooks
   lefthook: false
+
+# Keeps pnpm from linking agent skills, because "prepare" does it with the skills CLI
+skills:
+  dirs: []

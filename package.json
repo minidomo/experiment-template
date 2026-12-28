@@ -9,14 +9,16 @@
 		"pnpm": ">=12.30.1"
 	},
 	"scripts": {
-		"prepare": "lefthook install"
+		"prepare": "lefthook install && skills sync -y --no-telemetry -a universal"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "catalog:dev",
 		"@commitlint/cli": "catalog:dev",
 		"@commitlint/config-conventional": "catalog:dev",
 		"@types/node": "catalog:dev",
+		"fallow": "catalog:dev",
 		"lefthook": "catalog:dev",
+		"skills": "catalog:dev",
 		"syncpack": "catalog:dev",
 		"turbo": "catalog:dev",
 		"typescript": "catalog:dev",

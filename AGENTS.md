@@ -1,0 +1,44 @@
+# experiment-template
+
+A pnpm workspace for trying out tools, npm packages, and architectures. It can also be the starting point of a new repository. Nothing here is published to npm, so every package stays `private`.
+
+- Before writing or editing READMEs, help text, JSDoc or changesets, read [`.agents/skills/technical-writer/SKILL.md`](.agents/skills/technical-writer/SKILL.md).
+
+Work is done when `just check` passes.
+
+## Running from source
+
+Node runs the `.ts` files directly in development, and `tsc -b` writes its output to `dist`. Import with `.ts` extensions, and use only TypeScript syntax that can be erased.
+
+## Adding a package
+
+`packages/example` is a placeholder. Copy its layout, then register the new folder in these places:
+
+- `references` in `tsconfig.json` and `tsconfig.tools.json`
+- `scope-enum` in `commitlint.config.ts`
+
+A package that depends on another one in this repository uses `workspace:*` and lists that package under `references` in its own `tsconfig.json`.
+
+## Dependencies
+
+Declare the version in `pnpm-workspace.yaml`, then reference it from `package.json` and run `pnpm install`:
+
+- `catalog:runtime` when any package needs it at runtime. Add the `runtime` catalog under `catalogs` with the first such dependency, because pnpm removes empty catalogs.
+- `catalog:dev` when it is only used for development
+
+## Conventions
+
+- Work on a branch and open a pull request. Pull requests are squashed, and GitHub deletes the branch after the merge.
+- When fallow reports complexity, restructure the function and keep the threshold.
+
+---
+
+<!-- fallow:setup-hooks:start -->
+## Fallow checks
+
+Use fallow for code-quality, cleanup, and setup tasks in this repository. Fallow checks the changed code before each `git commit` and `git push`. `fallow setup agent install` adds a `PreToolUse` hook for Claude Code and Codex and a `beforeShellExecution` hook for Grok Build (formerly Cursor). Each hook blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push. If the verdict is `fail`, fix the reported findings before you try again. A JSON runtime error such as `{ "error": true, ... }` does not block, unless `FALLOW_GATE_STRICT=1` is set.
+
+Audit defaults to `gate=new-only`: only findings introduced by the current changeset affect the verdict. Inherited findings on touched files are reported under `attribution` and annotated with `introduced: false`, but do not block the commit. Set `"audit": { "gate": "all" }` in `.fallowrc.json` to gate every finding in changed files.
+
+The `fallow` skill has the task map and the rules for edits, cleanup, and complexity findings. `fallow setup agent install` writes that skill. Without skills, read the same task map from `fallow schema` (`task_matrix`).
+<!-- fallow:setup-hooks:end -->

@@ -6,7 +6,12 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["**"]
+		"includes": [
+			"**",
+			"!skills-lock.json",
+			"!.agents/skills",
+			"!.claude/skills"
+		]
 	},
 	"formatter": {
 		"enabled": true,

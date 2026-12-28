@@ -11,7 +11,7 @@ export NODE_VERSION := `node --version`
 
 # Run every check
 [group('check')]
-check: lint typecheck test deps
+check: lint typecheck test deps fallow
 
 [group('check')]
 lint:
@@ -34,6 +34,11 @@ test:
 deps:
     syncpack lint
     node scripts/lint-catalogs.ts
+
+# Find dead code, duplication and complexity
+[group('check')]
+fallow:
+    fallow
 
 [group('dev')]
 build:

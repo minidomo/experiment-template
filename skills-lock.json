@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "fallow": {
+      "computedHash": "e30e1f2f5327e582dfc9ab07988f481de0f079ac9c8156f99daed83cfc520f16",
+      "skillPath": "skills/fallow/SKILL.md",
+      "source": "fallow",
+      "sourceType": "node_modules",
+      "version": "4.0.1"
+    },
+    "fallow-setup": {
+      "computedHash": "4b3100c183f99f3bda97be137434dd88811c5e7366e3dd06c4df35369bb3f8dc",
+      "skillPath": "skills/fallow-setup/SKILL.md",
+      "source": "fallow",
+      "sourceType": "node_modules",
+      "version": "4.0.1"
+    }
+  },
+  "version": 2
+}
