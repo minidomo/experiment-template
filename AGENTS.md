@@ -21,32 +21,22 @@ A package that depends on another one in this repository uses `workspace:*` and 
 
 ## Adding an app
 
-Web apps live in `apps`. Copy `apps/tool-log`, give the app its own name in `package.json`, and add that name to `scope-enum` in `commitlint.config.ts`.
+Apps live in `apps`, and each one has its own `AGENTS.md`. Read it before you change the app.
 
-Do not add an app to `references` in `tsconfig.json`. `just typecheck` runs `tsc -b` for the packages and the `typecheck` script of each app:
-
-- `svelte-kit sync` generates `$app/tsconfig`, which the `tsconfig.json` of the app extends together with `tsconfig.base.json`.
-- `svelte-check` checks the `.ts` and `.svelte` files with TypeScript 7.1. `contentMappers` in `tsconfig.json` names the package that turns `.svelte` files into TypeScript.
-
-TypeScript 6 is not installed. Do not add it, or an alias for it, to make a tool work.
-
-## Web pages
-
-`pnpm install` installs the skills for web work, and `.mcp.json` configures the `chrome-devtools`, `svelte`, and `valibot` servers.
-
-- Build components from UI SDK, and read the `ui-sdk` skill first.
-- Before you write a `.svelte` file, read the `svelte-core-bestpractices` skill. When you finish one, run `pnpm exec svelte-mcp svelte-autofixer <file> --async --svelte-version <version>` with the version of `svelte` in `pnpm-lock.yaml`. The `svelte-code-writer` skill describes the other commands. Run them as `pnpm exec svelte-mcp` instead of `npx @sveltejs/mcp`.
-- To look up Svelte or SvelteKit, use the `svelte` server.
-- Before you write a schema, read the `valibot` skill. To look up its API, use the `valibot` server.
-- Before you write HTML, CSS, or client-side JavaScript, read the `modern-web-guidance` skill. Run its commands as `pnpm exec modern-web-guidance` instead of `npx -y modern-web-guidance@latest`, so that you use the installed version.
-- After you change a page, open it with the `chrome-devtools` server and check the console, the keyboard order, and a narrow viewport. The server needs Chrome and starts it with a temporary profile. The `chrome-devtools` and `a11y-debugging` skills describe its tools.
+Give a new app its own `AGENTS.md` with the rules of its framework, and register its name under `scope-enum` in `commitlint.config.ts`. Leave it out of `references` in `tsconfig.json`: `tsc -b` checks the packages, and Turborepo runs the `typecheck`, `test`, and `test:e2e` scripts of each app. An app therefore needs no `just` recipes of its own. If the app has browser tests, copy the `browser:install` script of `apps/tool-log`, and give its Playwright server an unused port.
 
 ## Dependencies
 
 Declare the version in `pnpm-workspace.yaml`, then reference it from `package.json` and run `pnpm install`:
 
 - `catalog:runtime` when any package or app needs it at runtime
-- `catalog:dev` when it is only used for development. This includes the tools that build an app, such as `svelte` and `vite`.
+- `catalog:dev` when it is only used for development. This includes the frameworks and tools that build an app.
+
+TypeScript 7.1 is the only TypeScript version here. When a tool asks for TypeScript 6, find a version or a plugin that supports 7.1.
+
+## Agent tools
+
+When you add a dependency, also add its official skills and MCP server. Official means that the maintainers of the tool publish it or that their docs link to it. Every server in `.mcp.json` runs locally, from a package in `devDependencies`. If a tool only has a remote server, use its skill or its docs instead.
 
 `pnpm install` links the agent skills that the dependencies contain. To add a skill from GitHub, add it to `skills` in `package.json`, then run the `skills sync` command of the `prepare` script without `--no-remote`.
 

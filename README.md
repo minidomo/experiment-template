@@ -27,7 +27,8 @@ Run `just` to list the other recipes.
 | [SvelteKit](https://svelte.dev/docs/kit)                                     | Builds and serves the app                                  | `apps/tool-log/vite.config.ts`        |
 | [svelte-check](https://svelte.dev/docs/cli/sv-check)                         | Checks types in `.svelte` files with TypeScript 7.1        | `apps/tool-log/tsconfig.json`         |
 | [UI SDK](https://ui-sdk.dev)                                                 | Provides the unstyled, accessible components of the app    | `apps/tool-log/src/app.css`           |
-| [Vitest](https://vitest.dev)                                                 | Runs the tests                                             | None                                  |
+| [Vitest](https://vitest.dev)                                                 | Runs the unit tests, and the component tests in Chromium   | `apps/tool-log/vitest.config.ts`      |
+| [Playwright](https://playwright.dev)                                         | Runs the end-to-end tests of the app                       | `apps/tool-log/playwright.config.ts`  |
 | [Biome](https://biomejs.dev)                                                 | Formats and lints, including `.svelte` files               | `biome.json`                          |
 | [Syncpack](https://syncpack.dev)                                             | Checks that dependencies use a catalog                     | `.syncpackrc.ts`                      |
 | [fallow](https://fallow.tools)                                               | Finds dead code, duplication, and complexity               | `.fallowrc.json`                      |
@@ -37,7 +38,7 @@ Run `just` to list the other recipes.
 | [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) | Gives coding agents current HTML and CSS practices         | None                                  |
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Lets coding agents inspect a page in Chrome                | `.mcp.json`                           |
 | [Svelte MCP](https://svelte.dev/docs/ai/overview)                            | Gives coding agents the Svelte docs and a code checker     | `.mcp.json`                           |
-| [Valibot MCP](https://valibot.dev/guides/coding-agents/)                     | Lets coding agents search the Valibot docs                 | `.mcp.json`                           |
+| [Playwright CLI](https://playwright.dev/docs/getting-started-cli)            | Lets coding agents control a browser from the shell        | None                                  |
 | [skills](https://github.com/vercel-labs/skills)                              | Installs the agent skills of the tools above               | `package.json`, `skills-lock.json`    |
 
 ## Add an experiment

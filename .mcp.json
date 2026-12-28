@@ -19,10 +19,6 @@
 			"type": "stdio",
 			"command": "pnpm",
 			"args": ["exec", "svelte-mcp"]
-		},
-		"valibot": {
-			"type": "http",
-			"url": "https://valibot.dev/mcp"
 		}
 	}
 }
