@@ -15,7 +15,9 @@ function git(...args: string[]): string {
 
 // The packages share one version, because .changeset/config.json lists them as "fixed"
 function readVersion(): string {
-  const [version] = globSync('packages/*/package.json').map((path) => JSON.parse(readFileSync(path, 'utf8')).version);
+  const [version] = globSync('{apps,packages}/*/package.json').map(
+    (path) => JSON.parse(readFileSync(path, 'utf8')).version,
+  );
   return version;
 }
 
@@ -28,7 +30,7 @@ function readEntries(changelog: string, heading: string): string[] {
 }
 
 function releaseNotes(): string {
-  const changelogs = globSync('packages/*/CHANGELOG.md').map((path) => readFileSync(path, 'utf8'));
+  const changelogs = globSync('{apps,packages}/*/CHANGELOG.md').map((path) => readFileSync(path, 'utf8'));
   const listedUnderLargerBump = new Set<string>();
   const groups: string[] = [];
   for (const heading of ['Major Changes', 'Minor Changes', 'Patch Changes']) {

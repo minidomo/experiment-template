@@ -6,7 +6,11 @@
 		"build": {
 			"dependsOn": ["^build"],
 			"inputs": ["$TURBO_DEFAULT$", "!*.md"],
-			"outputs": ["dist/**", "tsconfig.tsbuildinfo"]
+			"outputs": ["dist/**", ".svelte-kit/output/**", "tsconfig.tsbuildinfo"]
+		},
+		"typecheck": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", "!*.md"]
 		},
 		"test": {
 			"dependsOn": ["^build"],

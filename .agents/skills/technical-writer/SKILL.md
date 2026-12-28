@@ -13,7 +13,7 @@ Write documentation that helps developers run an experiment, understand what it 
 
 The readers are developers who run or copy an experiment, and coding agents that work in the repository. Say what an experiment tests and what it found. Do not present a placeholder or an experiment as a finished product.
 
-There is no docs site. User-facing text lives in `README.md`, the README of each package, JSDoc in `packages/*/src`, and changesets in `.changeset/`. The packages are private and are not published to npm, so do not document installing them from npm.
+There is no docs site. User-facing text lives in `README.md`, the README of each package and app, JSDoc in `packages/*/src` and `apps/*/src`, and changesets in `.changeset/`. The packages are private and are not published to npm, so do not document installing them from npm.
 
 Run every command and example from a checkout before you document it. After editing, run `just lint`, which also checks Markdown, and run `just test` if you changed help text or an error message.
 
@@ -75,7 +75,7 @@ Default to verifying technical claims and code examples against the source in th
 
 Use evidence appropriate to the claim. Confirm public availability against release information and current published documentation. A local implementation does not establish that a feature is available to customers. A proposal does not establish shipped behavior. When the repository lacks the relevant implementation, use the dependency's maintained source or official documentation and identify any remaining verification gap.
 
-Verify changeable product facts before presenting them as established. Use official documentation, maintained repositories, changelogs, and specifications. For a package in this repository, its code in `packages/<name>/src` and its tests in `packages/<name>/test` decide disputes. Verify integrations against the dependency's own documentation.
+Verify changeable product facts before presenting them as established. Use official documentation, maintained repositories, changelogs, and specifications. For a package in this repository, its code in `packages/<name>/src` and its tests in `packages/<name>/test` decide disputes. For an app, its code in `apps/<name>/src` and the running app decide them. Verify integrations against the dependency's own documentation.
 
 Trace consequential claims to precise sources. Check defaults, limits, eligibility, versions, and exceptions. Never invent a benchmark, configuration option, command result, URL, or feature to complete a draft. If evidence is unavailable, narrow or remove the claim, or identify the unresolved point in editorial notes. Do not conceal a material gap behind vague language.
 

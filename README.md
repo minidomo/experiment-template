@@ -2,7 +2,7 @@
 
 A pnpm workspace for trying out tools, npm packages, and architectures. You can also start a new repository from it. The packages are private, and nothing is published to npm.
 
-`packages/example` is a placeholder with one function and one test, so that every script has something to run on.
+`packages/example` is a placeholder with one function and one test, so that every script has something to run on. [`apps/tool-log`](apps/tool-log/README.md) is a SvelteKit app that tests remote functions and `.svelte` files with Biome and TypeScript 7.1.
 
 ## Run the checks
 
@@ -19,29 +19,33 @@ Run `just` to list the other recipes.
 
 ## Tools
 
-| Tool                                                   | Purpose                                                | Configuration                         |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------- |
-| [pnpm](https://pnpm.io)                                | Installs dependencies, with every version in a catalog | `pnpm-workspace.yaml`                 |
-| [Turborepo](https://turborepo.dev)                     | Runs and caches package builds and tests               | `turbo.json`                          |
-| [TypeScript](https://www.typescriptlang.org)           | Checks types and builds packages                       | `tsconfig.json`, `tsconfig.base.json` |
-| [Vitest](https://vitest.dev)                           | Runs the tests                                         | None                                  |
-| [Biome](https://biomejs.dev)                           | Formats and lints                                      | `biome.json`                          |
-| [Syncpack](https://syncpack.dev)                       | Checks that dependencies use a catalog                 | `.syncpackrc.ts`                      |
-| [fallow](https://fallow.tools)                         | Finds dead code, duplication, and complexity           | `.fallowrc.json`                      |
-| [Lefthook](https://lefthook.dev)                       | Runs the Git hooks                                     | `lefthook.yaml`                       |
-| [commitlint](https://commitlint.js.org)                | Requires conventional commit messages                  | `commitlint.config.ts`                |
-| [Changesets](https://github.com/changesets/changesets) | Versions the packages and writes changelogs            | `.changeset/config.json`              |
+| Tool                                                                         | Purpose                                                    | Configuration                         |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------- |
+| [pnpm](https://pnpm.io)                                                      | Installs dependencies, with every version in a catalog     | `pnpm-workspace.yaml`                 |
+| [Turborepo](https://turborepo.dev)                                           | Runs and caches builds, tests, and the type checks of apps | `turbo.json`                          |
+| [TypeScript](https://www.typescriptlang.org)                                 | Checks types and builds packages                           | `tsconfig.json`, `tsconfig.base.json` |
+| [SvelteKit](https://svelte.dev/docs/kit)                                     | Builds and serves the app                                  | `apps/tool-log/vite.config.ts`        |
+| [svelte-check](https://svelte.dev/docs/cli/sv-check)                         | Checks types in `.svelte` files with TypeScript 7.1        | `apps/tool-log/tsconfig.json`         |
+| [Vitest](https://vitest.dev)                                                 | Runs the tests                                             | None                                  |
+| [Biome](https://biomejs.dev)                                                 | Formats and lints, including `.svelte` files               | `biome.json`                          |
+| [Syncpack](https://syncpack.dev)                                             | Checks that dependencies use a catalog                     | `.syncpackrc.ts`                      |
+| [fallow](https://fallow.tools)                                               | Finds dead code, duplication, and complexity               | `.fallowrc.json`                      |
+| [Lefthook](https://lefthook.dev)                                             | Runs the Git hooks                                         | `lefthook.yaml`                       |
+| [commitlint](https://commitlint.js.org)                                      | Requires conventional commit messages                      | `commitlint.config.ts`                |
+| [Changesets](https://github.com/changesets/changesets)                       | Versions the packages and writes changelogs                | `.changeset/config.json`              |
+| [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) | Gives coding agents current HTML and CSS practices         | None                                  |
+| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Lets coding agents inspect a page in Chrome                | `.mcp.json`                           |
 
 ## Add an experiment
 
-Copy `packages/example` to a new folder in `packages`, then follow [Adding a package](AGENTS.md#adding-a-package). [`AGENTS.md`](AGENTS.md) also describes the dependency, commit, and release conventions.
+For a library or a script, copy `packages/example` to a new folder in `packages`, then follow [Adding a package](AGENTS.md#adding-a-package). For a web app, copy `apps/tool-log` to a new folder in `apps`, then follow [Adding an app](AGENTS.md#adding-an-app). [`AGENTS.md`](AGENTS.md) also describes the dependency, commit, and release conventions.
 
 ## Start a new repository
 
 1. On GitHub, select **Use this template**, then **Create a new repository**.
 2. Clone the new repository.
 3. Replace `experiment-template` in `package.json`, `README.md`, `AGENTS.md`, and `.agents/skills/technical-writer/SKILL.md`.
-4. If you use a different npm scope, replace `@minidomo` in `.syncpackrc.ts`, `.changeset/config.json`, `AGENTS.md`, and `packages/example/package.json`.
+4. If you use a different npm scope, replace `@minidomo` in `.syncpackrc.ts`, `.changeset/config.json`, `AGENTS.md`, `packages/example/package.json`, and the `package.json` and `README.md` of `apps/tool-log`.
 5. Run `pnpm install`, then `just check`.
 
 GitHub does not copy the repository settings. Run these commands from the root of the new repository. The first one allows only squash merges and deletes branches after a merge. The second one protects `main`, so that changes need a pull request:

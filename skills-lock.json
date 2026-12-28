@@ -1,5 +1,40 @@
 {
   "skills": {
+    "a11y-debugging": {
+      "computedHash": "33fb461ea10c82386a187c6ee18baf99dd09b0edf2df4a91adf3649df2b27458",
+      "skillPath": "skills/a11y-debugging/SKILL.md",
+      "source": "chrome-devtools-mcp",
+      "sourceType": "node_modules",
+      "version": "1.17.0"
+    },
+    "chrome-devtools": {
+      "computedHash": "51e765a66ed0df59a20c4e129a6cca1d605e0c943f88ab047de22e7b17dcc4b0",
+      "skillPath": "skills/chrome-devtools/SKILL.md",
+      "source": "chrome-devtools-mcp",
+      "sourceType": "node_modules",
+      "version": "1.17.0"
+    },
+    "chrome-devtools-cli": {
+      "computedHash": "a94667a81f62e5be7c9c7caabbf7dc9f6425f504f0b2aed62912631b8da3bd27",
+      "skillPath": "skills/chrome-devtools-cli/SKILL.md",
+      "source": "chrome-devtools-mcp",
+      "sourceType": "node_modules",
+      "version": "1.17.0"
+    },
+    "cookie-debugging": {
+      "computedHash": "764da47233e1ec9cdfa3152560b916d44a984be5d7a198aca18407e581b02c2e",
+      "skillPath": "skills/cookie-debugging/SKILL.md",
+      "source": "chrome-devtools-mcp",
+      "sourceType": "node_modules",
+      "version": "1.17.0"
+    },
+    "debug-optimize-lcp": {
+      "computedHash": "850ce45e222bbb43d6be48c1eb65c494681047b2dcb19c119a9d6d50ab311c55",
+      "skillPath": "skills/debug-optimize-lcp/SKILL.md",
+      "source": "chrome-devtools-mcp",
+      "sourceType": "node_modules",
+      "version": "1.17.0"
+    },
     "fallow": {
       "computedHash": "e30e1f2f5327e582dfc9ab07988f481de0f079ac9c8156f99daed83cfc520f16",
       "skillPath": "skills/fallow/SKILL.md",
@@ -13,6 +48,34 @@
       "source": "fallow",
       "sourceType": "node_modules",
       "version": "4.0.1"
+    },
+    "inspect-in-devtools": {
+      "computedHash": "8d3773c7fc777617f6b1205540944226e376f36d9c9f15dbacd506f7f633b291",
+      "skillPath": "skills/inspect-in-devtools/SKILL.md",
+      "source": "chrome-devtools-mcp",
+      "sourceType": "node_modules",
+      "version": "1.17.0"
+    },
+    "memory-leak-debugging": {
+      "computedHash": "9de492427bd28a4fe20ef559a3758073ab92726e82d5226541497a1f95f3e707",
+      "skillPath": "skills/memory-leak-debugging/SKILL.md",
+      "source": "chrome-devtools-mcp",
+      "sourceType": "node_modules",
+      "version": "1.17.0"
+    },
+    "modern-web-guidance": {
+      "computedHash": "6b3dc836e5f32a6ae198abd22a6153373a422cfd16928b7a8de869a6fe5e6e5e",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "modern-web-guidance",
+      "sourceType": "node_modules",
+      "version": "1.0.5"
+    },
+    "troubleshooting": {
+      "computedHash": "51aa7e74d189b7d428760156cec73822f2c31497225a67a6e3db1c8a8717f89d",
+      "skillPath": "skills/troubleshooting/SKILL.md",
+      "source": "chrome-devtools-mcp",
+      "sourceType": "node_modules",
+      "version": "1.17.0"
     }
   },
   "version": 2

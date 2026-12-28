@@ -24,6 +24,7 @@ lint-fix:
 [group('check')]
 typecheck: build
     tsc -b
+    turbo run typecheck
 
 [group('check')]
 test:
@@ -52,7 +53,7 @@ changeset:
 [group('release')]
 version:
     changeset version
-    biome format --write packages
+    biome format --write apps packages
     pnpm install
 
 # Apply pending changesets on a new branch and open the release pull request

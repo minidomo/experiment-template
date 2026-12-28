@@ -14,7 +14,7 @@ const devCatalog = Object.keys(workspace.catalogs?.dev ?? {});
 
 const runtime = new Set<string>();
 const dev = new Set<string>();
-for (const path of ['package.json', ...globSync('packages/*/package.json')]) {
+for (const path of ['package.json', ...globSync('{apps,packages}/*/package.json')]) {
   const manifest = JSON.parse(readFileSync(path, 'utf8'));
   for (const type of ['dependencies', 'optionalDependencies', 'peerDependencies']) {
     for (const name of Object.keys(manifest[type] ?? {})) runtime.add(name);

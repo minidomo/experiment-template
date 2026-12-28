@@ -2,6 +2,7 @@
 	"$schema": "./node_modules/fallow/schema.json",
 	"supportEntry": ["scripts/*.ts"],
 	"ignoreBinaries": ["just"],
+	"ignoreDependencies": ["chrome-devtools-mcp", "modern-web-guidance"],
 	"rules": {
 		"duplicate-export": "error",
 		"high-cognitive-complexity": "error",

@@ -1,5 +1,15 @@
 {
 	"mcpServers": {
+		"chrome-devtools": {
+			"type": "stdio",
+			"command": "pnpm",
+			"args": [
+				"exec",
+				"chrome-devtools-mcp",
+				"--no-usage-statistics",
+				"--isolated"
+			]
+		},
 		"fallow": {
 			"type": "stdio",
 			"command": "pnpm",

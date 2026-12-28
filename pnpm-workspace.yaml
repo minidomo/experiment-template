@@ -1,4 +1,5 @@
 packages:
+  - apps/*
   - packages/*
 
 # pnpm add only accepts catalog versions
@@ -20,15 +21,27 @@ catalogs:
     "@changesets/cli": ^3.2.0
     "@commitlint/cli": ^21.3.0
     "@commitlint/config-conventional": ^21.3.0
+    "@sveltejs/kit": ^3.7.0
+    "@sveltejs/ts-content-mapper": ^0.2.2
+    "@sveltejs/vite-plugin-svelte": ^7.4.0
     "@types/node": ^26.6.12
+    chrome-devtools-mcp: ^1.17.0
     fallow: ^4.0.1
     lefthook: ^2.3.3
+    modern-web-guidance: ^1.0.5
     skills: ^1.12.2
+    svelte: ^5.63.0
+    svelte-check: ^4.8.2
     syncpack: ^15.6.0
     turbo: ^2.11.17
     typescript: ^7.1.2
+    vite: ^8.4.6
     vitest: ^5.1.2
     yaml: ^2.8.0
+
+  # Dependencies that any package needs at runtime
+  runtime:
+    valibot: ^1.6.0
 
 allowBuilds:
   # "prepare" installs the git hooks
