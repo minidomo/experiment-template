@@ -1,0 +1,17 @@
+{
+	"name": "@minidomo/example",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Placeholder package that gives the build, test, and release scripts something to run on.",
+	"type": "module",
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"build": "node ../../scripts/clean.ts && tsc -b",
+		"test": "vitest run"
+	}
+}
