@@ -14,6 +14,9 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
+		"browser:install": "playwright install --only-shell chromium --no-remove",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
 		"typecheck": "svelte-kit sync && svelte-check --fail-on-warnings"
 	},
 	"dependencies": {
@@ -22,12 +25,17 @@
 		"valibot": "catalog:runtime"
 	},
 	"devDependencies": {
+		"@playwright/test": "catalog:dev",
 		"@sveltejs/kit": "catalog:dev",
 		"@sveltejs/ts-content-mapper": "catalog:dev",
 		"@sveltejs/vite-plugin-svelte": "catalog:dev",
+		"@vitest/browser-playwright": "catalog:dev",
+		"playwright": "catalog:dev",
 		"svelte": "catalog:dev",
 		"svelte-check": "catalog:dev",
 		"typescript": "catalog:dev",
-		"vite": "catalog:dev"
+		"vite": "catalog:dev",
+		"vitest": "catalog:dev",
+		"vitest-browser-svelte": "catalog:dev"
 	}
 }

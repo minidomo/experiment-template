@@ -21,6 +21,7 @@
 		"@changesets/cli": "catalog:dev",
 		"@commitlint/cli": "catalog:dev",
 		"@commitlint/config-conventional": "catalog:dev",
+		"@playwright/cli": "catalog:dev",
 		"@sveltejs/mcp": "catalog:dev",
 		"@types/node": "catalog:dev",
 		"chrome-devtools-mcp": "catalog:dev",

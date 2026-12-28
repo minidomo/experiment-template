@@ -4,6 +4,9 @@ dist
 coverage
 .fallow
 .turbo
+.vitest
+.playwright-cli
+test-results
 *.tsbuildinfo
 *.log
 
@@ -18,6 +21,7 @@ coverage
 /.agents/skills/inspect-in-devtools
 /.agents/skills/memory-leak-debugging
 /.agents/skills/modern-web-guidance
+/.agents/skills/playwright-cli
 /.agents/skills/svelte-code-writer
 /.agents/skills/svelte-core-bestpractices
 /.agents/skills/troubleshooting
