@@ -30,7 +30,7 @@ Give a new app its own `AGENTS.md` with the rules of its framework, and register
 `just lint` runs the custom rules after the built-in rules of Biome. Check first that Biome has no built-in rule. Each rule has its own file, and its place depends on the code it reads:
 
 - For the script, add the rule to `lint-rules/script` and export it from `lint-rules/script.ts`. A Biome plugin sees the scripts and the expressions of a component, but not its elements or blocks.
-- For the markup, add the rule to `lint-rules/markup` and to `rules` in `lint-rules/markup.ts`. It gets every markup node from `parse` of `svelte/compiler`. These rules have no fixes, no ignore comments, and no editor support.
+- For the markup or the styles, add the rule to `lint-rules/markup` and to `rules` in `lint-rules/markup.ts`. It gets every node of the component from `parse` of `svelte/compiler`. These rules have no fixes, no ignore comments, and no editor support.
 
 Add a test file to the matching folder in `lint-rules/test`, with code that breaks the rule and code that does not. A GritQL query with a mistake can match nothing without an error, so a passing `just lint` does not show that a rule works. Use the helpers in `lint-rules/test/run.ts`. For a script rule, `scriptProblems` returns what the rule reports and `fixScript` returns the fixed code. Both run the installed Biome, so they notice a rule that matches nothing. For a markup rule, use `markupProblems`.
 

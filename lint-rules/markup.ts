@@ -1,19 +1,19 @@
-// Runs the custom rules for the markup of Svelte files, which a Biome plugin cannot read.
+// Runs the custom rules for the markup and styles of Svelte files, which a Biome plugin cannot read.
 // The rules for the scripts are in script.ts.
 // Checks the files given as arguments, or by default every component in the apps and packages.
 import { globSync, readFileSync } from 'node:fs';
 import { parse } from 'svelte/compiler';
+import { consistentSelectorStyle } from './markup/consistent-selector-style.ts';
 import { noDupeElseIfBlocks } from './markup/no-dupe-else-if-blocks.ts';
 import { noUnusedClassName } from './markup/no-unused-class-name.ts';
 import type { Rule } from './markup/rule.ts';
 import { walk } from './markup/walk.ts';
 
-const rules: Record<string, Rule> = { noDupeElseIfBlocks, noUnusedClassName };
+const rules: Record<string, Rule> = { consistentSelectorStyle, noDupeElseIfBlocks, noUnusedClassName };
 
 /** Returns one line of text for each problem in a component. */
 export function lint(path: string, source: string): string[] {
-  const root = parse(source, { modern: true });
-  const visits = [...walk(root.fragment, [root])];
+  const visits = [...walk(parse(source, { modern: true }))];
   return Object.entries(rules).flatMap(([name, rule]) =>
     visits
       .flatMap(({ node, parents }) => rule(node, source, parents))
