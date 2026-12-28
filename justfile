@@ -1,5 +1,5 @@
 [windows]
-set shell := ["pwsh.exe", "-nol", "-cwa"]
+set shell := ["pwsh.exe", "-nop", "-nol", "-cwa"]
 set unstable
 set lists
 set default-list
