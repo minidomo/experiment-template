@@ -33,7 +33,7 @@
 	{#if tool.note}
 		<p class="note">{tool.note}</p>
 	{/if}
-	<div class="verdict">
+	<div>
 		<Field>
 			<FieldLabel>Verdict on {tool.name}</FieldLabel>
 			<SegmentedControl bind:value={() => tool.verdict, choose}>
@@ -62,20 +62,20 @@
 
 	h3,
 	.note,
-	.verdict {
+	div {
 		overflow-wrap: anywhere;
 	}
 
 	.note,
-	.verdict :global([data-slot="field-label"]) {
+	div :global([data-slot="field-label"]) {
 		color: var(--text-muted);
 	}
 
-	.verdict {
+	div {
 		margin-block-start: auto;
 	}
 
-	.verdict :global([data-slot="field-label"]) {
+	div :global([data-slot="field-label"]) {
 		font-size: 0.875rem;
 	}
 </style>
