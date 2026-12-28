@@ -27,12 +27,12 @@ Give a new app its own `AGENTS.md` with the rules of its framework, and register
 
 ## Adding a Svelte lint rule
 
-`just lint` runs the custom rules after the built-in rules of Biome. Check first that Biome has no built-in rule. The place of a new rule depends on the code it reads:
+`just lint` runs the custom rules after the built-in rules of Biome. Check first that Biome has no built-in rule. Each rule has its own file, and its place depends on the code it reads:
 
-- For the script, export the rule from `lint-rules/script.ts`. A Biome plugin sees the scripts and the expressions of a component, but not its elements or blocks.
-- For the markup, add the rule to `rules` in `lint-rules/markup.ts`. It gets every markup node from `parse` of `svelte/compiler`. These rules have no fixes, no ignore comments, and no editor support.
+- For the script, add the rule to `lint-rules/script` and export it from `lint-rules/script.ts`. A Biome plugin sees the scripts and the expressions of a component, but not its elements or blocks.
+- For the markup, add the rule to `lint-rules/markup` and to `rules` in `lint-rules/markup.ts`. It gets every markup node from `parse` of `svelte/compiler`. These rules have no fixes, no ignore comments, and no editor support.
 
-Add tests to `lint-rules/test` with code that breaks the rule and code that does not. A GritQL query with a mistake can match nothing without an error, so a passing `just lint` does not show that a rule works. Test a script rule through the installed Biome, as `script.test.ts` does.
+Add a test file to the matching folder in `lint-rules/test`, with code that breaks the rule and code that does not. A GritQL query with a mistake can match nothing without an error, so a passing `just lint` does not show that a rule works. Use the helpers in `lint-rules/test/run.ts`: `fixScript` runs the installed Biome, so it notices such a rule.
 
 ## Dependencies
 
