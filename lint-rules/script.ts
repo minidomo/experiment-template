@@ -1,5 +1,5 @@
 // Custom Biome rules for the scripts of Svelte files. A Biome plugin cannot read the markup,
-// so the rules for the markup are in lint-svelte.ts.
+// so the rules for the markup are in markup.ts.
 import {
   type AnyJsExpression,
   createMutation,

@@ -1,5 +1,5 @@
 // Custom lint rules for the markup of Svelte files, which a Biome plugin cannot read.
-// The rules for the scripts are in biome-plugin.ts.
+// The rules for the scripts are in script.ts.
 // Checks the files given as arguments, or by default every component in the apps and packages.
 import { globSync, readFileSync } from 'node:fs';
 import { type AST, parse } from 'svelte/compiler';
@@ -68,8 +68,8 @@ function* walk(value: unknown, parents: AST.SvelteNode[] = []): Generator<Visit>
   yield* walk(Object.values(node), [node, ...parents]);
 }
 
-function lint(path: string): string[] {
-  const source = readFileSync(path, 'utf8');
+/** Returns one line of text for each problem in a component. */
+export function lint(path: string, source: string): string[] {
   const visits = [...walk(parse(source, { modern: true }).fragment)];
   return Object.entries(rules).flatMap(([name, rule]) =>
     visits
@@ -82,9 +82,11 @@ function lint(path: string): string[] {
   );
 }
 
-const paths = process.argv.length > 2 ? process.argv.slice(2) : globSync('{apps,packages}/*/src/**/*.svelte');
-const problems = paths.flatMap(lint);
-if (problems.length > 0) {
-  console.error(problems.join('\n'));
-  process.exitCode = 1;
+if (import.meta.main) {
+  const paths = process.argv.length > 2 ? process.argv.slice(2) : globSync('{apps,packages}/*/src/**/*.svelte');
+  const problems = paths.flatMap((path) => lint(path, readFileSync(path, 'utf8')));
+  if (problems.length > 0) {
+    console.error(problems.join('\n'));
+    process.exitCode = 1;
+  }
 }

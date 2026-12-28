@@ -5,6 +5,12 @@
 		"rewriteRelativeImportExtensions": false,
 		"allowImportingTsExtensions": true
 	},
-	"include": ["*.config.ts", ".syncpackrc.ts", "scripts", "packages/*/test"],
+	"include": [
+		"*.config.ts",
+		".syncpackrc.ts",
+		"scripts",
+		"lint-rules",
+		"packages/*/test"
+	],
 	"references": [{ "path": "packages/example" }]
 }

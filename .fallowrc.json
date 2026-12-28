@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/fallow/schema.json",
-	"supportEntry": ["scripts/*.ts"],
+	"supportEntry": ["scripts/*.ts", "lint-rules/*.ts"],
 	"ignoreBinaries": ["just"],
 	"ignoreDependencies": [
 		"@sveltejs/mcp",

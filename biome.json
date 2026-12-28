@@ -19,7 +19,7 @@
 	},
 	"plugins": [
 		{
-			"path": "./scripts/biome-plugin.ts",
+			"path": "./lint-rules/script.ts",
 			"includes": ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"]
 		}
 	],

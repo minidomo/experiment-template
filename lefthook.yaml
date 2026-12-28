@@ -10,7 +10,7 @@ pre-commit:
       stage_fixed: true
     - name: svelte
       glob: "*.svelte"
-      run: node scripts/lint-svelte.ts {staged_files}
+      run: node lint-rules/markup.ts {staged_files}
     - name: dependencies
       glob: "{package.json,apps/*/package.json,packages/*/package.json,pnpm-workspace.yaml}"
       run: just deps
