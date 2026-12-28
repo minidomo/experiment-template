@@ -17,6 +17,12 @@
 		"enabled": true,
 		"indentStyle": "tab"
 	},
+	"plugins": [
+		{
+			"path": "./lint-rules/script.ts",
+			"includes": ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"]
+		}
+	],
 	"linter": {
 		"enabled": true,
 		"rules": {

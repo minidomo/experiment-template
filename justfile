@@ -16,6 +16,7 @@ check: lint typecheck test e2e deps fallow
 [group('check')]
 lint:
     biome check
+    node lint-rules/markup.ts
 
 [group('check')]
 lint-fix:
@@ -28,6 +29,7 @@ typecheck: build
 
 [group('check')]
 test: browser
+    vitest run --dir lint-rules
     turbo run test
 
 # Run the end-to-end tests against the production build

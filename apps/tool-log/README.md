@@ -4,7 +4,7 @@ A SvelteKit app that keeps a log of tools under trial, with a verdict on each on
 
 - [Remote functions](https://svelte.dev/docs/kit/remote-functions) for reading and changing data. `src/routes/tools.remote.ts` has a `query`, a `form`, and a `command`.
 - [UI SDK](https://ui-sdk.dev) components for the form and the verdict, styled with plain CSS in `src/app.css`.
-- Biome as the only formatter and linter for complete `.svelte` files.
+- Biome as the formatter and linter for complete `.svelte` files, with custom rules for what it does not cover.
 - TypeScript 7.1 as the only TypeScript version, with a content mapper for `.svelte` files.
 
 The server keeps the tools in memory. Every visitor shares them, and a restart resets them.
@@ -51,6 +51,8 @@ These results are from SvelteKit 3.7.0, Svelte 5.63.0, UI SDK 0.1.0-beta.26, sve
 ### Biome
 
 - `.svelte` files need `html.experimentalFullSupportEnabled` in `biome.json`. No lint rule needed an override or a suppression.
+- A JavaScript plugin can lint the scripts and the expressions of a `.svelte` file, but not its elements or blocks. `lint-rules/script.ts` therefore exports only rules for scripts, and `lint-rules/markup.ts` checks the markup with `parse` from `svelte/compiler`.
+- Plugins are a developer preview, and a patch release can break them. A plugin can create tokens for a fix but not nodes, so the fix of `preferWritableDerived` puts the new call in one token.
 - In a `.svelte` file, Biome takes the indentation and the line width of the `<script>` block from `html.formatter`, not from `javascript.formatter`. Scripts in `.svelte` files are therefore indented with tabs, and `.ts` files with spaces.
 
 ### TypeScript 7.1

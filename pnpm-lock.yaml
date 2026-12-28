@@ -186,6 +186,9 @@ catalogs:
     '@biomejs/biome':
       specifier: ^2.6.12
       version: 2.6.12
+    '@biomejs/runtime':
+      specifier: ^2.6.12
+      version: 2.6.12
     '@changesets/cli':
       specifier: ^3.2.0
       version: 3.2.0
@@ -282,6 +285,9 @@ importers:
       '@biomejs/biome':
         specifier: catalog:dev
         version: 2.6.12
+      '@biomejs/runtime':
+        specifier: catalog:dev
+        version: 2.6.12(@biomejs/biome@2.6.12)
       '@changesets/cli':
         specifier: catalog:dev
         version: 3.2.0
@@ -315,6 +321,9 @@ importers:
       skills:
         specifier: catalog:dev
         version: 1.12.2
+      svelte:
+        specifier: catalog:dev
+        version: 5.63.0
       syncpack:
         specifier: catalog:dev
         version: 15.6.0
@@ -460,6 +469,11 @@ packages:
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
+
+  '@biomejs/runtime@2.6.12':
+    resolution: {integrity: sha512-QMxjJM7kxGGMRMeA17dhz4f6Madc2+vvn/gCLfMKzNlJ9PiXvyIuwk+4E68uMmfKZP/vgxelvnV2B3zrn2tK3Q==}
+    peerDependencies:
+      '@biomejs/biome': ^2.6.12
 
   '@blazediff/core@1.10.0':
     resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
@@ -2245,6 +2259,10 @@ snapshots:
 
   '@biomejs/cli-win32-x64@2.6.12':
     optional: true
+
+  '@biomejs/runtime@2.6.12(@biomejs/biome@2.6.12)':
+    dependencies:
+      '@biomejs/biome': 2.6.12
 
   '@blazediff/core@1.10.0': {}
 
