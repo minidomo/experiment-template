@@ -1,6 +1,7 @@
 {
 	"$schema": "./node_modules/fallow/schema.json",
 	"supportEntry": ["scripts/*.ts"],
+	"ignoreBinaries": ["just"],
 	"rules": {
 		"duplicate-export": "error",
 		"high-cognitive-complexity": "error",

@@ -30,6 +30,23 @@ Declare the version in `pnpm-workspace.yaml`, then reference it from `package.js
 
 - Work on a branch and open a pull request. Pull requests are squashed, and GitHub deletes the branch after the merge.
 - When fallow reports complexity, restructure the function and keep the threshold.
+- For a change users of a package will notice, write `.changeset/<name>.md` by hand, because `just changeset` is interactive:
+
+  ```md
+  ---
+  "@minidomo/example": minor
+  ---
+
+  What changed, for the user.
+  ```
+
+## Releasing
+
+`just release` publishes a public GitHub release. Run it only when the user explicitly asks for a release.
+
+1. On an up-to-date `main`, run `just release-pr`.
+2. Merge the pull request as a squash commit.
+3. On an up-to-date `main`, run `just release`.
 
 ---
 
