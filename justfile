@@ -43,3 +43,29 @@ fallow:
 [group('dev')]
 build:
     turbo run build
+
+[group('release')]
+changeset:
+    changeset
+
+# Apply pending changesets to versions and changelogs
+[group('release')]
+version:
+    changeset version
+    biome format --write packages
+    pnpm install
+
+# Apply pending changesets on a new branch and open the release pull request
+[group('release')]
+release-pr:
+    node scripts/release.ts pr
+
+# Print the GitHub release notes for the current version
+[group('release')]
+release-notes:
+    node scripts/release.ts notes
+
+# Tag the latest main and create its GitHub release
+[group('release')]
+release: check
+    node scripts/release.ts publish

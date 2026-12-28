@@ -13,6 +13,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "catalog:dev",
+		"@changesets/cli": "catalog:dev",
 		"@commitlint/cli": "catalog:dev",
 		"@commitlint/config-conventional": "catalog:dev",
 		"@types/node": "catalog:dev",
