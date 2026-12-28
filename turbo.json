@@ -5,12 +5,22 @@
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
-			"inputs": ["$TURBO_DEFAULT$", "!*.md"],
-			"outputs": ["dist/**", "tsconfig.tsbuildinfo"]
+			"inputs": ["$TURBO_DEFAULT$", "!*.md", "!**/*.test.ts"],
+			"outputs": ["dist/**", ".svelte-kit/output/**", "tsconfig.tsbuildinfo"]
+		},
+		"typecheck": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", "!*.md"]
 		},
 		"test": {
 			"dependsOn": ["^build"],
-			"inputs": ["$TURBO_DEFAULT$", "!*.md"]
+			"inputs": ["$TURBO_DEFAULT$", "!*.md", "!e2e/**"],
+			"passThroughEnv": ["PLAYWRIGHT_*"]
+		},
+		"test:e2e": {
+			"dependsOn": ["build"],
+			"inputs": ["e2e/**", "playwright.config.ts"],
+			"passThroughEnv": ["PLAYWRIGHT_*"]
 		}
 	}
 }

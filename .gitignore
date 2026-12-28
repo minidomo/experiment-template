@@ -1,12 +1,30 @@
 node_modules
 dist
+.svelte-kit
 coverage
 .fallow
 .turbo
+.vitest
+.playwright-cli
+test-results
 *.tsbuildinfo
 *.log
 
 # skills:start
+/.agents/skills/a11y-debugging
+/.agents/skills/chrome-devtools
+/.agents/skills/chrome-devtools-cli
+/.agents/skills/cookie-debugging
+/.agents/skills/debug-optimize-lcp
 /.agents/skills/fallow
 /.agents/skills/fallow-setup
+/.agents/skills/inspect-in-devtools
+/.agents/skills/memory-leak-debugging
+/.agents/skills/modern-web-guidance
+/.agents/skills/playwright-cli
+/.agents/skills/svelte-code-writer
+/.agents/skills/svelte-core-bestpractices
+/.agents/skills/troubleshooting
+/.agents/skills/ui-sdk
+/.agents/skills/valibot
 # skills:end

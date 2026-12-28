@@ -37,6 +37,14 @@
 			}
 		}
 	},
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": {
+			"enabled": true,
+			"indentScriptAndStyle": true,
+			"lineWidth": 120
+		}
+	},
 	"javascript": {
 		"formatter": {
 			"quoteStyle": "single",

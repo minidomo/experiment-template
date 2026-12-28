@@ -1,5 +1,5 @@
 [windows]
-set shell := ["pwsh.exe", "-nol", "-cwa"]
+set shell := ["pwsh.exe", "-nop", "-nol", "-cwa"]
 set unstable
 set lists
 set default-list
@@ -11,7 +11,7 @@ export NODE_VERSION := `node --version`
 
 # Run every check
 [group('check')]
-check: lint typecheck test deps fallow
+check: lint typecheck test e2e deps fallow
 
 [group('check')]
 lint:
@@ -24,10 +24,21 @@ lint-fix:
 [group('check')]
 typecheck: build
     tsc -b
+    turbo run typecheck
 
 [group('check')]
-test:
+test: browser
     turbo run test
+
+# Run the end-to-end tests against the production build
+[group('check')]
+e2e: browser
+    turbo run test:e2e
+
+# Download the browser that the tests need, unless it is there
+[private]
+browser:
+    pnpm --recursive --if-present run browser:install
 
 # Check that every dependency version comes from the right pnpm catalog
 [group('check')]
@@ -52,7 +63,7 @@ changeset:
 [group('release')]
 version:
     changeset version
-    biome format --write packages
+    biome format --write apps packages
     pnpm install
 
 # Apply pending changesets on a new branch and open the release pull request

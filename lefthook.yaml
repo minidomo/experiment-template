@@ -5,11 +5,11 @@ pre-commit:
   parallel: true
   jobs:
     - name: biome
-      glob: "*.{ts,json,md,yaml}"
+      glob: "*.{ts,svelte,html,css,json,md,yaml}"
       run: "{with-node-bin} biome check --write --no-errors-on-unmatched {staged_files}"
       stage_fixed: true
     - name: dependencies
-      glob: "{package.json,packages/*/package.json,pnpm-workspace.yaml}"
+      glob: "{package.json,apps/*/package.json,packages/*/package.json,pnpm-workspace.yaml}"
       run: just deps
 
 commit-msg:
