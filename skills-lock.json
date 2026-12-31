@@ -36,18 +36,18 @@
       "version": "1.17.0"
     },
     "fallow": {
-      "computedHash": "e30e1f2f5327e582dfc9ab07988f481de0f079ac9c8156f99daed83cfc520f16",
+      "computedHash": "237358b94fc591a36a7f074adf4f652043b9e7523ec156d5603b86eacb96ee58",
       "skillPath": "skills/fallow/SKILL.md",
       "source": "fallow",
       "sourceType": "node_modules",
-      "version": "4.0.1"
+      "version": "4.1.0"
     },
     "fallow-setup": {
-      "computedHash": "4b3100c183f99f3bda97be137434dd88811c5e7366e3dd06c4df35369bb3f8dc",
+      "computedHash": "903258f2cd24be9b169c6780eff48838479adbd739c525c3d87906ea9147e55f",
       "skillPath": "skills/fallow-setup/SKILL.md",
       "source": "fallow",
       "sourceType": "node_modules",
-      "version": "4.0.1"
+      "version": "4.1.0"
     },
     "inspect-in-devtools": {
       "computedHash": "8d3773c7fc777617f6b1205540944226e376f36d9c9f15dbacd506f7f633b291",
