@@ -6,7 +6,7 @@ A pnpm workspace for trying out tools, npm packages, and architectures. You can 
 
 ## Run the checks
 
-You need Node.js 26.15.1 or later, pnpm 12.30.1 or later, and [just](https://just.systems). On Windows, the recipes also need PowerShell 7 (`pwsh`).
+You need Node.js 26.15.1 or later, pnpm 12.31.0 or later, and [just](https://just.systems). On Windows, the recipes also need PowerShell 7 (`pwsh`).
 
 ```sh
 pnpm install
