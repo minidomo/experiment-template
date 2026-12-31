@@ -8,6 +8,10 @@ catalogMode: strict
 # pnpm install and pnpm add merge duplicate versions when one satisfies every range
 autoDedupe: true
 
+# The lockfile records autoDedupe, so later installs reuse it instead of resolving again
+lockfile:
+  includeResolutionSettings: true
+
 # The default catalog holds no packages, only the setting that makes pnpm install
 # remove unused entries from every catalog below
 catalog:
