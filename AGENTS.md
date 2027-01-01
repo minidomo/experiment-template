@@ -12,10 +12,7 @@ Node runs the `.ts` files directly in development, and `tsc -b` writes its outpu
 
 ## Adding a package
 
-`packages/example` is a placeholder. Copy its layout, then register the new folder in these places:
-
-- `references` in `tsconfig.json` and `tsconfig.tools.json`
-- `scope-enum` in `commitlint.config.ts`
+`packages/example` is a placeholder. Copy its layout, then register the new folder under `references` in `tsconfig.json` and `tsconfig.tools.json`.
 
 A package that depends on another one in this repository uses `workspace:*` and lists that package under `references` in its own `tsconfig.json`.
 
@@ -23,7 +20,7 @@ A package that depends on another one in this repository uses `workspace:*` and 
 
 Apps live in `apps`, and each one has its own `AGENTS.md`. Read it before you change the app.
 
-Give a new app its own `AGENTS.md` with the rules of its framework, and register its name under `scope-enum` in `commitlint.config.ts`. Leave it out of `references` in `tsconfig.json`: `tsc -b` checks the packages, and Turborepo runs the `typecheck`, `test`, and `test:e2e` scripts of each app. An app therefore needs no `just` recipes of its own. If the app has browser tests, copy the `browser:install` script of `apps/tool-log`, and give its Playwright server an unused port.
+Give a new app its own `AGENTS.md` with the rules of its framework. Leave the app out of `references` in `tsconfig.json`: `tsc -b` checks the packages, and Turborepo runs the `typecheck`, `test`, and `test:e2e` scripts of each app. An app therefore needs no `just` recipes of its own. If the app has browser tests, copy the `browser:install` script of `apps/tool-log`, and give its Playwright server an unused port.
 
 ## Adding a Svelte lint rule
 
